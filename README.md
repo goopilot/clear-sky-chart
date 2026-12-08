@@ -52,3 +52,7 @@ For each night, the app evaluates hourly samples during astronomical darkness (S
 - `test/` — calculation tests
 
 The container image runs the same static server as local development; it does not include an API proxy or persist user data.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE). Open-Meteo data and services remain subject to their own terms.
