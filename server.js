@@ -12,4 +12,4 @@ createServer((request, response) => {
   if (!file.startsWith(root) || !existsSync(file) || !statSync(file).isFile()) { response.writeHead(404); response.end("Not found"); return; }
   response.writeHead(200, { "content-type": types[extname(file)] || "application/octet-stream", "cache-control": "no-cache" });
   createReadStream(file).pipe(response);
-}).listen(Number(process.env.PORT) || 4173, "127.0.0.1", () => console.log("Clear Sky Chart running on http://localhost:4173"));
+}).listen(Number(process.env.PORT) || 4173, process.env.HOST || "127.0.0.1", () => console.log(`Clear Sky Chart running on http://localhost:${Number(process.env.PORT) || 4173}`));

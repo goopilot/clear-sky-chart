@@ -1,0 +1,7 @@
+.git
+node_modules
+test
+README.md
+REQUIREMENTS.md
+Dockerfile
+docker-compose.yml

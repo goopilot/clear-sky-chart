@@ -144,6 +144,7 @@ Display a concise note that:
 ## 8. Non-functional requirements
 
 - Keep weather-provider access behind a service/adapter boundary so another source can be added without rewriting chart logic.
+- Allow the static server bind host and port to be configured through environment variables. Default to loopback for local development; container deployment may bind to all container interfaces for published-port access.
 - Validate the provider's hourly timestamps and cloud-cover percentages before aggregation; surface source errors without presenting stale results as current.
 - Make calculations deterministic for a fixed dataset, location, source, and method version.
 - If aggregate statistics are cached or persisted, include the method/version and source metadata so changes in thresholds or algorithms do not silently mix incompatible statistics. The current implementation caches raw hourly provider responses and recomputes aggregates.
