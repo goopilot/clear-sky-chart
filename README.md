@@ -29,7 +29,7 @@ npm test
 docker compose up --build
 ```
 
-Open [http://localhost:4173](http://localhost:4173). Compose publishes the service on loopback only by default. To use another host port, set `PORT`, for example:
+Open [http://localhost:4173](http://localhost:4173) on the Docker host. Compose publishes the port on the host's network interfaces, so other devices on the same LAN can connect using the host's LAN IP, such as `http://192.168.0.32:4173`. To use another host port, set `PORT`, for example:
 
 ```sh
 PORT=8080 docker compose up --build

@@ -2,5 +2,5 @@ services:
   clear-sky-chart:
     build: .
     ports:
-      - "127.0.0.1:${PORT:-4173}:4173"
+      - "${PORT:-4173}:4173"
     restart: unless-stopped
