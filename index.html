@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f2">
+    <title>Clear Sky Chart — Historical observing conditions</title>
+    <link rel="preconnect" href="https://api.open-meteo.com">
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com">
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="topbar"><a class="brand" href="/" aria-label="Clear Sky Chart home"><span class="brand-mark">✳</span> CLEAR SKY <span class="brand-light">CHART</span></a><span class="top-note">A historical guide for night sky imaging</span></header>
+    <main>
+      <section class="intro"><div class="eyebrow">HISTORICAL NIGHT CONDITIONS <span></span> NORTH AMERICA</div><h1>Find your <em>clear nights.</em></h1><p class="lead">Explore how often the night sky has been clear enough for deep-sky imaging.</p></section>
+      <section class="controls card" aria-label="Chart settings">
+        <div class="field location-field"><label for="place-search">Your location</label><div class="search-row"><input id="place-search" type="search" autocomplete="off" placeholder="Search a city or place"><button id="search-button" class="button secondary">Search</button></div><div id="suggestions" class="suggestions" role="listbox" aria-label="Location suggestions" hidden></div><div id="selected-place" class="field-hint">Winnipeg, Manitoba · 49.8951° N, 97.1384° W</div></div>
+        <div class="field coord-field"><label for="latitude">Or enter coordinates</label><div class="coordinate-row"><input id="latitude" type="number" min="-90" max="90" step="any" aria-label="Latitude" placeholder="Latitude"><input id="longitude" type="number" min="-180" max="180" step="any" aria-label="Longitude" placeholder="Longitude"><button id="coordinate-button" class="button secondary" aria-label="Use coordinates">Go</button></div></div>
+        <div class="field source-field"><label for="source">Weather source</label><select id="source"><option value="open-meteo">Open-Meteo Historical Weather</option></select><div class="field-hint">Historical model data</div></div>
+        <div class="field period-field"><label>Analysis period</label><div class="year-range"><label for="period-start">From<select id="period-start" aria-label="Start year"></select></label><span aria-hidden="true">to</span><label for="period-end">Through<select id="period-end" aria-label="End year"></select></label></div><div class="field-hint">Selects Jan 1 through Dec 31; current year uses data published so far</div></div>
+      </section>
+      <div id="status" class="status" role="status" aria-live="polite">Preparing the selected calendar-year history…</div>
+      <section id="results" hidden>
+        <div class="result-heading"><div><div class="eyebrow">HISTORICAL ESTIMATE <span class="eyebrow-dot" aria-hidden="true"></span> <span id="period-label" class="period-label">—</span></div><h2 id="location-title">Winnipeg, Manitoba</h2><p id="coordinate-label" class="muted">49.8951° N, 97.1384° W</p><div class="night-filter-wrap"><label class="night-filter"><input id="clear-only" type="checkbox" aria-describedby="clear-filter-help"> Count clear nights only</label><div id="clear-filter-help" class="night-filter-help">At least 80% of eligible dark-time hours with cloud cover at or below 12.5%.</div></div></div><button id="refresh-button" class="refresh" aria-label="Refresh historical data">↻ <span>Refresh</span></button></div>
+        <div class="metrics card"><div class="metric primary-metric"><div id="annual-label" class="metric-label">CLEAR OR MOSTLY CLEAR</div><div class="metric-value"><span id="annual-value">—</span><small>nights / year</small></div><p>Annualized equivalent from the selected historical period</p></div><div class="metric"><div id="share-label" class="metric-label">NIGHTS MEETING THRESHOLD</div><div class="metric-value"><span id="share-value">—</span><small>of observed nights</small></div><div class="bar"><span id="share-bar"></span></div><p><b id="below-value">—</b> <span id="below-label">below threshold</span></p></div><div class="metric"><div class="metric-label">OBSERVATION COVERAGE</div><div class="metric-value"><span id="observed-value">—</span><small>eligible nights used</small></div><p><span id="excluded-value">—</span> excluded for missing data</p></div></div>
+        <div class="chart-section card"><div class="section-head"><div><div class="eyebrow">THE YEAR AT A GLANCE</div><h3>When are skies clearest?</h3></div><span class="chart-legend"><i></i> Meets threshold <i class="legend-muted"></i> Below threshold</span></div><p id="monthly-context" class="section-copy">Pooled monthly share of observed nights meeting the clear-or-mostly-clear definition across the selected period.</p><div id="monthly-chart" class="monthly-chart" role="img" aria-label="Monthly percentage of nights meeting cloud cover threshold"></div><div id="month-table-wrap" class="table-wrap"></div></div>
+        <div class="table-section card"><div class="section-head"><div><div class="eyebrow">NIGHT BY NIGHT, YEAR BY YEAR</div><h3 id="year-table-title">Monthly qualifying nights</h3></div><span class="small-note">Counts are not annualized</span></div><div id="year-table-wrap" class="table-wrap"></div></div>
+        <details class="method card" open><summary>How this estimate is calculated</summary><div id="method-copy" class="method-copy"></div></details>
+        <p class="disclaimer">Cloud cover is modelled across a grid; it is not a local all-sky camera or an observing log. Cloud cover alone cannot establish imaging suitability. Smoke, haze, seeing, transparency, moonlight, aurora, wind, precipitation, horizon obstruction, and equipment constraints are not represented. Historical statistics describe this dataset and period; they do not predict a particular night.</p>
+      </section>
+      <footer>Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a> · Astronomy method: NOAA solar position equations · Method v1.0</footer>
+    </main>
+  </body>
+</html>
